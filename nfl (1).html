@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFL Rankings — Rank The World</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --royal: #1a3a6e;
+    --blue: #1d5fc4;
+    --sky: #3b82f6;
+    --ice: #bfdbfe;
+    --white: #f8faff;
+    --gold: #f59e0b;
+    --gray: #94a3b8;
+    --surface: #0f2040;
+    --card: #132848;
+    --nfl-navy: #013369;
+    --nfl-red: #d50a0a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 4px 0;
+  }
+
+  .nav-logo-icon .rtw-r {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .nav-logo-icon .rtw-tw {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--ice);
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+
+  .nav-logo-text { display: flex; flex-direction: column; gap: 0; }
+
+  .nav-logo-rank {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-logo-theworld {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 0.55rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--sky);
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); background: rgba(59, 130, 246, 0.15); }
+  .nav-links a.active { color: var(--white); background: rgba(59, 130, 246, 0.15); }
+
+  /* ---- NFL HERO ---- */
+  .nfl-hero {
+    position: relative;
+    padding: 4rem 2.5rem 3.5rem;
+    overflow: hidden;
+  }
+
+  .nfl-hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at -10% 50%, rgba(1, 51, 105, 0.6) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 110% 50%, rgba(213, 10, 10, 0.2) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .nfl-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(1,51,105,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(1,51,105,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .breadcrumb a { color: var(--gray); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--sky); }
+  .breadcrumb span { color: var(--white); }
+
+  .nfl-hero-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .nfl-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 110px;
+    height: 110px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--nfl-navy), #02204a);
+    border: 2px solid rgba(1, 51, 105, 0.8);
+    flex-shrink: 0;
+    animation: fadeUp 0.4s 0.05s ease both;
+  }
+
+  .nfl-badge-emoji { font-size: 3rem; line-height: 1; }
+
+  .nfl-badge-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: var(--ice);
+    margin-top: 0.25rem;
+  }
+
+  .nfl-hero-text { animation: fadeUp 0.4s 0.1s ease both; }
+
+  .nfl-hero-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #d50a0a;
+    background: rgba(213, 10, 10, 0.1);
+    border: 1px solid rgba(213, 10, 10, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+
+  .nfl-hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 0.95;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+
+  .nfl-hero h1 span { color: var(--nfl-red); }
+
+  .nfl-hero-sub {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .nfl-hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .nfl-stat { text-align: left; }
+
+  .nfl-stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--sky);
+    letter-spacing: 2px;
+    display: block;
+    line-height: 1;
+  }
+
+  .nfl-stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ---- NFL DIVIDER ---- */
+  .nfl-divider {
+    height: 4px;
+    background: linear-gradient(90deg, var(--nfl-navy), var(--nfl-red), transparent);
+  }
+
+  /* ---- CATEGORY FILTERS ---- */
+  .filters-bar {
+    background: var(--surface);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    padding: 1rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .filter-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-right: 0.5rem;
+  }
+
+  .filter-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: transparent;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { color: var(--white); border-color: var(--sky); }
+
+  .filter-btn.active {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  /* ---- MAIN SECTION ---- */
+  .section {
+    padding: 3rem 2.5rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .section-title span { color: var(--sky); }
+
+  .section-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ---- FEATURED ---- */
+  .featured-banner {
+    background: linear-gradient(135deg, #011d3d 0%, var(--surface) 100%);
+    border: 1px solid rgba(1, 51, 105, 0.6);
+    border-left: 3px solid var(--nfl-red);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-banner::before {
+    content: '🏈';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  .featured-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.4rem;
+  }
+
+  .featured-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .featured-desc {
+    font-size: 0.875rem;
+    color: var(--gray);
+    margin-top: 0.3rem;
+    max-width: 400px;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--sky); transform: translateY(-2px); }
+
+  /* ---- LIST GRID ---- */
+  .list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .list-card {
+    background: var(--card);
+    border: 1px solid rgba(59, 130, 246, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .list-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(59,130,246,0.15);
+  }
+
+  .card-banner { height: 6px; }
+  .banner-nfl { background: linear-gradient(90deg, #013369, #d50a0a); }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .card-league {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: rgba(59,130,246,0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .card-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-preview {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .card-preview li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    color: var(--gray);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .card-preview li:last-child { border-bottom: none; }
+
+  .rank-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--blue);
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  .rank-num.gold { color: var(--gold); }
+  .rank-num.silver { color: #94a3b8; }
+  .rank-num.bronze { color: #cd7f32; }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .votes-count { font-size: 0.8rem; color: var(--gray); }
+  .votes-count span { color: var(--sky); font-weight: 600; }
+
+  .card-arrow {
+    font-size: 1rem;
+    color: var(--sky);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .list-card:hover .card-arrow { opacity: 1; transform: translateX(4px); }
+
+  /* ---- CATEGORY SECTIONS ---- */
+  .category-section { margin-bottom: 3.5rem; }
+
+  .category-heading {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(213,10,10,0.2);
+  }
+
+  .category-heading h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .category-heading h2 span { color: var(--nfl-red); }
+
+  .category-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--nfl-red);
+    flex-shrink: 0;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(59, 130, 246, 0.1);
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--sky); }
+
+  .footer-copy { font-size: 0.75rem; color: rgba(148,163,184,0.4); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nfl-hero { padding: 2.5rem 1.25rem 2rem; }
+    .section { padding: 2rem 1.25rem 3rem; }
+    .nav-links { display: none; }
+    .list-grid { grid-template-columns: 1fr; }
+    .filters-bar { padding: 0.75rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <span class="rtw-r">R</span>
+      <span class="rtw-tw">T</span>
+      <span class="rtw-tw">W</span>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-rank">RANK</span>
+      <span class="nav-logo-theworld">THE WORLD</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="nfl.html" class="active">NFL</a></li>
+    <li><a href="nba.html">NBA</a></li>
+    <li><a href="mlb.html">MLB</a></li>
+    <li><a href="#">Submit a List</a></li>
+  </ul>
+</nav>
+
+<!-- NFL HERO -->
+<div class="nfl-hero">
+  <div class="nfl-hero-bg"></div>
+  <div class="nfl-hero-grid"></div>
+  <div class="nfl-hero-inner">
+    <div class="nfl-badge">
+      <span class="nfl-badge-emoji">🏈</span>
+      <span class="nfl-badge-label">NFL</span>
+    </div>
+    <div class="nfl-hero-text">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>›</span>
+        <span>NFL</span>
+      </div>
+      <div class="nfl-hero-tag">National Football League</div>
+      <h1 class="nfl-hero">NFL <span>Rankings</span></h1>
+      <p class="nfl-hero-sub">Every list, every debate, every GOAT argument — all in one place. Vote and settle it.</p>
+      <div class="nfl-hero-stats">
+        <div class="nfl-stat">
+          <span class="nfl-stat-val">3</span>
+          <span class="nfl-stat-label">Lists</span>
+        </div>
+        <div class="nfl-stat">
+          <span class="nfl-stat-val">9.7K</span>
+          <span class="nfl-stat-label">Votes Cast</span>
+        </div>
+        <div class="nfl-stat">
+          <span class="nfl-stat-val">4</span>
+          <span class="nfl-stat-label">Categories</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NFL COLOR BAR -->
+<div class="nfl-divider"></div>
+
+<!-- CATEGORY FILTERS -->
+<div class="filters-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="filterCards('all', this)">All</button>
+  <button class="filter-btn" onclick="filterCards('all-time', this)">All Time</button>
+  <button class="filter-btn" onclick="filterCards('current', this)">Current</button>
+  <button class="filter-btn" onclick="filterCards('superbowl', this)">Super Bowls</button>
+  <button class="filter-btn" onclick="filterCards('teams', this)">Teams</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+  <div class="section">
+
+    <!-- Featured -->
+    <div class="featured-banner">
+      <div>
+        <div class="featured-label">🏆 First List</div>
+        <div class="featured-title">All Time NFL Franchise Rankings</div>
+        <div class="featured-desc">From the dynasty Patriots to America's Team. Rank every NFL franchise from best to worst — history, culture, and championships all count.</div>
+      </div>
+      <a href="nfl-franchise.html" class="btn-primary">View Ranking →</a>
+    </div>
+
+    <!-- All Time -->
+    <div class="category-section" id="cat-all-time">
+      <div class="category-heading">
+        <div class="category-dot"></div>
+        <h2>All <span>Time</span></h2>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card" data-cat="all-time">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">All Time</span>
+            </div>
+            <div class="card-title">Greatest Quarterbacks of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Tom Brady</li>
+              <li><span class="rank-num silver">2</span> Joe Montana</li>
+              <li><span class="rank-num bronze">3</span> Peyton Manning</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>4,821</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card" data-cat="all-time">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">All Time</span>
+            </div>
+            <div class="card-title">Best Wide Receivers in NFL History</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Jerry Rice</li>
+              <li><span class="rank-num silver">2</span> Randy Moss</li>
+              <li><span class="rank-num bronze">3</span> Terrell Owens</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>2,340</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card" data-cat="all-time">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">All Time</span>
+            </div>
+            <div class="card-title">Greatest Defensive Players Ever</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Lawrence Taylor</li>
+              <li><span class="rank-num silver">2</span> Reggie White</li>
+              <li><span class="rank-num bronze">3</span> Deion Sanders</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>1,980</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Current Era -->
+    <div class="category-section" id="cat-current">
+      <div class="category-heading">
+        <div class="category-dot"></div>
+        <h2>Current <span>Season</span></h2>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card" data-cat="current">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Current</span>
+            </div>
+            <div class="card-title">Best Running Backs Right Now</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Christian McCaffrey</li>
+              <li><span class="rank-num silver">2</span> Derrick Henry</li>
+              <li><span class="rank-num bronze">3</span> Saquon Barkley</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>2,988</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card" data-cat="current">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Current</span>
+            </div>
+            <div class="card-title">Best Active Quarterbacks Today</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Patrick Mahomes</li>
+              <li><span class="rank-num silver">2</span> Lamar Jackson</li>
+              <li><span class="rank-num bronze">3</span> Joe Burrow</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>3,512</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Super Bowls -->
+    <div class="category-section" id="cat-superbowl">
+      <div class="category-heading">
+        <div class="category-dot"></div>
+        <h2>Super <span>Bowls</span></h2>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card" data-cat="superbowl">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Super Bowls</span>
+            </div>
+            <div class="card-title">Greatest Super Bowl Performances</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Brady — SB LI</li>
+              <li><span class="rank-num silver">2</span> Montana — SB XXIII</li>
+              <li><span class="rank-num bronze">3</span> Mahomes — SB LVII</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>1,890</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card" data-cat="superbowl">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Super Bowls</span>
+            </div>
+            <div class="card-title">Greatest Super Bowl Games Ever</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> SB LI — Patriots vs Falcons</li>
+              <li><span class="rank-num silver">2</span> SB XLII — Giants vs Patriots</li>
+              <li><span class="rank-num bronze">3</span> SB XLIX — Patriots vs Seahawks</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>2,105</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Teams -->
+    <div class="category-section" id="cat-teams">
+      <div class="category-heading">
+        <div class="category-dot"></div>
+        <h2>NFL <span>Teams</span></h2>
+      </div>
+      <div class="list-grid">
+        <a href="nfl-franchise.html" class="list-card" data-cat="teams">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Teams</span>
+            </div>
+            <div class="card-title">All Time NFL Franchise Rankings</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> New England Patriots</li>
+              <li><span class="rank-num silver">2</span> San Francisco 49ers</li>
+              <li><span class="rank-num bronze">3</span> Dallas Cowboys</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>0</span> votes — be first!</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card" data-cat="teams">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Teams</span>
+            </div>
+            <div class="card-title">Most Iconic NFL Franchises of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> New England Patriots</li>
+              <li><span class="rank-num silver">2</span> San Francisco 49ers</li>
+              <li><span class="rank-num bronze">3</span> Dallas Cowboys</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>3,201</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display:inline-flex;align-items:center;gap:0.75rem;margin-bottom:0.5rem;">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1d5fc4;border-radius:8px;width:40px;height:40px;padding:3px 0;">
+      <span style="font-family:'Arial Black',Impact,sans-serif;font-size:16px;font-weight:900;color:#fff;line-height:1.1;">R</span>
+      <span style="font-family:'Arial Black',Impact,sans-serif;font-size:10px;font-weight:900;color:#bfdbfe;line-height:1.2;letter-spacing:2px;">T</span>
+      <span style="font-family:'Arial Black',Impact,sans-serif;font-size:10px;font-weight:900;color:#bfdbfe;line-height:1.2;letter-spacing:2px;">W</span>
+    </div>
+    <div style="display:flex;flex-direction:column;">
+      <span style="font-family:'Arial Black',Impact,sans-serif;font-size:1.2rem;font-weight:900;letter-spacing:3px;color:#f8faff;line-height:1.1;">RANK</span>
+      <span style="font-family:'Arial Black',Impact,sans-serif;font-size:0.5rem;font-weight:900;letter-spacing:4px;color:#3b82f6;">THE WORLD</span>
+    </div>
+  </div>
+  <div style="font-size:0.85rem;color:var(--gray);margin-bottom:1.5rem;">The internet's home for sports rankings.</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="nfl.html">NFL</a></li>
+    <li><a href="nba.html">NBA</a></li>
+    <li><a href="mlb.html">MLB</a></li>
+    <li><a href="#">Submit a List</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 RankTheWorld. All rights reserved.</div>
+</footer>
+
+<script>
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const sections = document.querySelectorAll('.category-section');
+    if (cat === 'all') {
+      sections.forEach(s => s.style.display = 'block');
+      return;
+    }
+
+    sections.forEach(s => {
+      const hasMatch = s.querySelector(`[data-cat="${cat}"]`);
+      s.style.display = hasMatch ? 'block' : 'none';
+    });
+  }
+</script>
+
+</body>
+</html>

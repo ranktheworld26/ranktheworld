@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rank The World</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --royal: #1a3a6e;
+    --blue: #1d5fc4;
+    --sky: #3b82f6;
+    --ice: #bfdbfe;
+    --white: #f8faff;
+    --gold: #f59e0b;
+    --gray: #94a3b8;
+    --surface: #0f2040;
+    --card: #132848;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10, 22, 40, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    border-radius: 8px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    line-height: 1;
+    padding: 4px 0;
+  }
+
+  .nav-logo-icon .rtw-r {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+  }
+
+  .nav-logo-icon .rtw-tw {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--ice);
+    line-height: 1.2;
+    letter-spacing: 2px;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .nav-logo-rank {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-logo-theworld {
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 0.55rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: var(--sky);
+    line-height: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--white);
+    background: rgba(59, 130, 246, 0.15);
+  }
+
+  .nav-links a.active { color: var(--sky); }
+
+  /* ---- HERO ---- */
+  .hero {
+    position: relative;
+    padding: 5rem 2.5rem 4rem;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(29, 95, 196, 0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: 3px;
+    color: var(--white);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .highlight {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--sky);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--gray);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--blue);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--sky); transform: translateY(-2px); }
+
+  .btn-ghost {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--gray);
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); transform: translateY(-2px); }
+
+  /* ---- SPORT NAV TABS ---- */
+  .sport-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 2.5rem 0;
+    flex-wrap: wrap;
+  }
+
+  .sport-tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.6rem 1.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: var(--card);
+    color: var(--gray);
+    transition: all 0.2s;
+  }
+
+  .sport-tab:hover { color: var(--white); border-color: var(--sky); }
+
+  .sport-tab.active {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+
+  .sport-tab .tab-emoji { margin-right: 0.4rem; font-size: 1rem; }
+
+  /* ---- SECTION ---- */
+  .section {
+    padding: 3rem 2.5rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .section-title span {
+    color: var(--sky);
+  }
+
+  .section-count {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ---- SPORT PANEL ---- */
+  .sport-panel { display: none; }
+  .sport-panel.active { display: block; }
+
+  /* ---- LIST GRID ---- */
+  .list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .list-card {
+    background: var(--card);
+    border: 1px solid rgba(59, 130, 246, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+
+  .list-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(59, 130, 246, 0.15);
+  }
+
+  .card-banner {
+    height: 6px;
+  }
+
+  .banner-nfl { background: linear-gradient(90deg, #013369, #d50a0a); }
+  .banner-nba { background: linear-gradient(90deg, #17408b, #c9082a); }
+  .banner-mlb { background: linear-gradient(90deg, #002d72, #d50032); }
+
+  .card-body { padding: 1.5rem; }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .card-league {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sky);
+    background: rgba(59, 130, 246, 0.1);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+  }
+
+  .card-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .card-preview {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .card-preview li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    font-size: 0.9rem;
+    color: var(--gray);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+
+  .card-preview li:last-child { border-bottom: none; }
+
+  .rank-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--blue);
+    min-width: 1.5rem;
+    text-align: center;
+  }
+
+  .rank-num.gold { color: var(--gold); }
+  .rank-num.silver { color: #94a3b8; }
+  .rank-num.bronze { color: #cd7f32; }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .votes-count {
+    font-size: 0.8rem;
+    color: var(--gray);
+  }
+
+  .votes-count span { color: var(--sky); font-weight: 600; }
+
+  .card-arrow {
+    font-size: 1rem;
+    color: var(--sky);
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .list-card:hover .card-arrow {
+    opacity: 1;
+    transform: translateX(4px);
+  }
+
+  /* ---- FEATURED BANNER ---- */
+  .featured-banner {
+    background: linear-gradient(135deg, var(--royal) 0%, var(--surface) 100%);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 12px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .featured-banner::before {
+    content: '🏆';
+    position: absolute;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 6rem;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .featured-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .featured-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .featured-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    margin-top: 0.4rem;
+    max-width: 420px;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(59, 130, 246, 0.1);
+    margin: 1rem 0 2rem;
+  }
+
+  /* ---- STATS BAR ---- */
+  .stats-bar {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 2.5rem;
+    background: var(--surface);
+    border-top: 1px solid rgba(59, 130, 246, 0.1);
+    border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--sky);
+    letter-spacing: 2px;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(59, 130, 246, 0.1);
+    padding: 3rem 2.5rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-logo span { color: var(--sky); }
+
+  .footer-sub {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--sky); }
+
+  .footer-copy {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: rgba(148, 163, 184, 0.4);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .section { padding: 2rem 1.25rem 3rem; }
+    .nav-links { display: none; }
+    .list-grid { grid-template-columns: 1fr; }
+    .featured-banner { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <span class="rtw-r">R</span>
+      <span class="rtw-tw">T</span>
+      <span class="rtw-tw">W</span>
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-rank">RANK</span>
+      <span class="nav-logo-theworld">THE WORLD</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="nfl.html">NFL</a></li>
+    <li><a href="nba.html">NBA</a></li>
+    <li><a href="mlb.html">MLB</a></li>
+    <li><a href="#">Submit a List</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-tag">⚡ Sports Rankings, Decided by You</div>
+  <h1>RANK<br><span class="highlight">THE</span><br>WORLD</h1>
+  <p class="hero-sub">The internet's home for definitive sports rankings. Vote, debate, and settle the arguments that matter.</p>
+  <div class="hero-cta">
+    <a href="#lists" class="btn-primary">Browse Rankings</a>
+    <a href="#" class="btn-ghost">Submit a List</a>
+  </div>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-value">142</span>
+    <span class="stat-label">Total Lists</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-value">58K</span>
+    <span class="stat-label">Votes Cast</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-value">3</span>
+    <span class="stat-label">Sports Covered</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-value">12K</span>
+    <span class="stat-label">Community Members</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="lists">
+  <div class="section">
+
+    <!-- Featured -->
+    <div class="featured-banner">
+      <div>
+        <div class="featured-label">🔥 Hot Right Now</div>
+        <div class="featured-title">Greatest QBs of All Time</div>
+        <div class="featured-desc">The debate that never ends. Brady vs. Manning vs. Montana. Cast your vote and see where the community stands.</div>
+      </div>
+      <a href="#" class="btn-primary">View Ranking →</a>
+    </div>
+
+    <!-- Sport Tabs -->
+    <div class="sport-tabs" style="padding: 0 0 2rem; justify-content: flex-start;">
+      <button class="sport-tab active" onclick="switchTab('all', this)"><span class="tab-emoji">🏆</span>All Sports</button>
+      <button class="sport-tab" onclick="switchTab('nfl', this)"><span class="tab-emoji">🏈</span>NFL</button>
+      <button class="sport-tab" onclick="switchTab('nba', this)"><span class="tab-emoji">🏀</span>NBA</button>
+      <button class="sport-tab" onclick="switchTab('mlb', this)"><span class="tab-emoji">⚾</span>MLB</button>
+    </div>
+
+    <!-- ALL SPORTS -->
+    <div id="panel-all" class="sport-panel active">
+      <div class="section-header">
+        <div class="section-title">All <span>Rankings</span></div>
+        <div class="section-count">Showing 9 Lists</div>
+      </div>
+      <div class="list-grid">
+
+        <!-- NFL Cards -->
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">All Time</span>
+            </div>
+            <div class="card-title">Greatest Quarterbacks of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Tom Brady</li>
+              <li><span class="rank-num silver">2</span> Joe Montana</li>
+              <li><span class="rank-num bronze">3</span> Peyton Manning</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>4,821</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NBA</span>
+              <span class="card-type">GOAT Debate</span>
+            </div>
+            <div class="card-title">Best NBA Players in History</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Michael Jordan</li>
+              <li><span class="rank-num silver">2</span> LeBron James</li>
+              <li><span class="rank-num bronze">3</span> Kareem Abdul-Jabbar</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>7,302</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">MLB</span>
+              <span class="card-type">All Time</span>
+            </div>
+            <div class="card-title">Greatest Hitters of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Babe Ruth</li>
+              <li><span class="rank-num silver">2</span> Ted Williams</li>
+              <li><span class="rank-num bronze">3</span> Barry Bonds</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>3,145</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Current Era</span>
+            </div>
+            <div class="card-title">Best Running Backs Right Now</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Christian McCaffrey</li>
+              <li><span class="rank-num silver">2</span> Derrick Henry</li>
+              <li><span class="rank-num bronze">3</span> Saquon Barkley</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>2,988</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NBA</span>
+              <span class="card-type">Current Era</span>
+            </div>
+            <div class="card-title">Best Active Players Today</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Nikola Jokić</li>
+              <li><span class="rank-num silver">2</span> LeBron James</li>
+              <li><span class="rank-num bronze">3</span> Stephen Curry</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>5,401</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">MLB</span>
+              <span class="card-type">Pitching</span>
+            </div>
+            <div class="card-title">Best Pitchers in MLB History</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Walter Johnson</li>
+              <li><span class="rank-num silver">2</span> Roger Clemens</li>
+              <li><span class="rank-num bronze">3</span> Randy Johnson</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>2,614</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NFL</span>
+              <span class="card-type">Super Bowls</span>
+            </div>
+            <div class="card-title">Greatest Super Bowl Performances</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Brady — SB LI</li>
+              <li><span class="rank-num silver">2</span> Montana — SB XXIII</li>
+              <li><span class="rank-num bronze">3</span> Mahomes — SB LVII</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>1,890</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">NBA</span>
+              <span class="card-type">Championships</span>
+            </div>
+            <div class="card-title">Best NBA Finals Performances Ever</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Jordan — '93 Finals</li>
+              <li><span class="rank-num silver">2</span> LeBron — '16 Finals</li>
+              <li><span class="rank-num bronze">3</span> Shaq — '00 Finals</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>3,702</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="card-league">MLB</span>
+              <span class="card-type">Teams</span>
+            </div>
+            <div class="card-title">Most Iconic MLB Franchises</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> New York Yankees</li>
+              <li><span class="rank-num silver">2</span> Boston Red Sox</li>
+              <li><span class="rank-num bronze">3</span> LA Dodgers</li>
+            </ul>
+            <div class="card-footer">
+              <div class="votes-count"><span>4,210</span> votes</div>
+              <span class="card-arrow">→</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- NFL ONLY -->
+    <div id="panel-nfl" class="sport-panel">
+      <div class="section-header">
+        <div class="section-title">🏈 <span>NFL</span> Rankings</div>
+        <div class="section-count">3 Lists</div>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NFL</span><span class="card-type">All Time</span></div>
+            <div class="card-title">Greatest Quarterbacks of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Tom Brady</li>
+              <li><span class="rank-num silver">2</span> Joe Montana</li>
+              <li><span class="rank-num bronze">3</span> Peyton Manning</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>4,821</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NFL</span><span class="card-type">Current Era</span></div>
+            <div class="card-title">Best Running Backs Right Now</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Christian McCaffrey</li>
+              <li><span class="rank-num silver">2</span> Derrick Henry</li>
+              <li><span class="rank-num bronze">3</span> Saquon Barkley</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>2,988</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nfl"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NFL</span><span class="card-type">Super Bowls</span></div>
+            <div class="card-title">Greatest Super Bowl Performances</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Brady — SB LI</li>
+              <li><span class="rank-num silver">2</span> Montana — SB XXIII</li>
+              <li><span class="rank-num bronze">3</span> Mahomes — SB LVII</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>1,890</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- NBA ONLY -->
+    <div id="panel-nba" class="sport-panel">
+      <div class="section-header">
+        <div class="section-title">🏀 <span>NBA</span> Rankings</div>
+        <div class="section-count">3 Lists</div>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NBA</span><span class="card-type">GOAT Debate</span></div>
+            <div class="card-title">Best NBA Players in History</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Michael Jordan</li>
+              <li><span class="rank-num silver">2</span> LeBron James</li>
+              <li><span class="rank-num bronze">3</span> Kareem Abdul-Jabbar</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>7,302</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NBA</span><span class="card-type">Current Era</span></div>
+            <div class="card-title">Best Active Players Today</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Nikola Jokić</li>
+              <li><span class="rank-num silver">2</span> LeBron James</li>
+              <li><span class="rank-num bronze">3</span> Stephen Curry</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>5,401</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-nba"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">NBA</span><span class="card-type">Championships</span></div>
+            <div class="card-title">Best NBA Finals Performances Ever</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Jordan — '93 Finals</li>
+              <li><span class="rank-num silver">2</span> LeBron — '16 Finals</li>
+              <li><span class="rank-num bronze">3</span> Shaq — '00 Finals</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>3,702</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- MLB ONLY -->
+    <div id="panel-mlb" class="sport-panel">
+      <div class="section-header">
+        <div class="section-title">⚾ <span>MLB</span> Rankings</div>
+        <div class="section-count">3 Lists</div>
+      </div>
+      <div class="list-grid">
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">MLB</span><span class="card-type">All Time</span></div>
+            <div class="card-title">Greatest Hitters of All Time</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Babe Ruth</li>
+              <li><span class="rank-num silver">2</span> Ted Williams</li>
+              <li><span class="rank-num bronze">3</span> Barry Bonds</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>3,145</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">MLB</span><span class="card-type">Pitching</span></div>
+            <div class="card-title">Best Pitchers in MLB History</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> Walter Johnson</li>
+              <li><span class="rank-num silver">2</span> Roger Clemens</li>
+              <li><span class="rank-num bronze">3</span> Randy Johnson</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>2,614</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+        <a href="#" class="list-card">
+          <div class="card-banner banner-mlb"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="card-league">MLB</span><span class="card-type">Teams</span></div>
+            <div class="card-title">Most Iconic MLB Franchises</div>
+            <ul class="card-preview">
+              <li><span class="rank-num gold">1</span> New York Yankees</li>
+              <li><span class="rank-num silver">2</span> Boston Red Sox</li>
+              <li><span class="rank-num bronze">3</span> LA Dodgers</li>
+            </ul>
+            <div class="card-footer"><div class="votes-count"><span>4,210</span> votes</div><span class="card-arrow">→</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div style="display:inline-flex;align-items:center;gap:0.75rem;">
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1d5fc4;border-radius:10px;width:54px;height:54px;padding:4px 0;">
+        <span style="font-family:'Arial Black',Impact,sans-serif;font-size:22px;font-weight:900;color:#fff;line-height:1.1;">R</span>
+        <span style="font-family:'Arial Black',Impact,sans-serif;font-size:13px;font-weight:900;color:#bfdbfe;line-height:1.15;letter-spacing:2px;">T</span>
+        <span style="font-family:'Arial Black',Impact,sans-serif;font-size:13px;font-weight:900;color:#bfdbfe;line-height:1.15;letter-spacing:2px;">W</span>
+      </div>
+      <div style="display:flex;flex-direction:column;text-align:left;">
+        <span style="font-family:'Arial Black',Impact,sans-serif;font-size:1.6rem;font-weight:900;letter-spacing:4px;color:#f8faff;line-height:1.1;">RANK</span>
+        <span style="font-family:'Arial Black',Impact,sans-serif;font-size:0.6rem;font-weight:900;letter-spacing:5px;color:#3b82f6;">THE WORLD</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-sub">The internet's home for sports rankings.</div>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="nfl.html">NFL</a></li>
+    <li><a href="nba.html">NBA</a></li>
+    <li><a href="mlb.html">MLB</a></li>
+    <li><a href="#">Submit a List</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 RankTheWorld. All rights reserved.</div>
+</footer>
+
+<script>
+  function switchTab(sport, btn) {
+    document.querySelectorAll('.sport-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.sport-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + sport).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
